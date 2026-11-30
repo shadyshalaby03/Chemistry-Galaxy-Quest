@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="author" content="Shady Shalaby">
+<meta name="copyright" content="© 2026 Shady Shalaby – All Rights Reserved.">
+<meta name="description" content="Chemistry Galaxy Quest - a free 3D space adventure game that teaches chemistry. 6 worlds, 30 questions, alien invasion and boss battles. By Shady Shalaby.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chemistry Galaxy Quest - play chemistry as a space adventure!">
+<meta property="og:description" content="Jump, dodge aliens and answer chemistry questions across 6 worlds. Free to play in your browser. Created by Shady Shalaby.">
+<meta property="og:image" content="og-image.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0a2a">
+<title>Chemistry Galaxy Quest – Created by Shady Shalaby</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Exo+2:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="no-game">
+<!-- Chemistry Galaxy Quest · Created by Shady Shalaby · © 2026 Shady Shalaby – All Rights Reserved. -->
+<canvas id="gl"></canvas>
+<div id="flash"></div>
+
+<div id="app">
+
+  <!-- 1. LOADING -->
+  <section id="screen-loading" class="screen active center">
+    <div class="logo"><span class="logo-top">CHEMISTRY</span><span class="logo-main">GALAXY QUEST</span></div>
+    <div class="loadbar"><div id="loadfill"></div></div>
+    <p id="loadtext">Powering up the Chemistry Galaxy…</p>
+    <p class="owner">Created by <b>Shady Shalaby</b></p>
+    <p class="copy">© 2026 Shady Shalaby – All Rights Reserved.</p>
+  </section>
+
+  <!-- 2. MAIN MENU -->
+  <section id="screen-menu" class="screen center">
+    <div class="logo big"><span class="logo-top">CHEMISTRY</span><span class="logo-main">GALAXY QUEST</span><span class="logo-sub">A 3D Ninja Space Adventure · Stage 7 &amp; 8 Chemistry</span></div>
+    <p id="welcome" class="welcome"></p>
+    <div class="menu-buttons">
+      <button class="btn big gold" id="btn-continue">▶ Continue Adventure</button>
+      <button class="btn big" id="btn-new">★ New Adventure</button>
+      <button class="btn" id="btn-rename">✏️ Change my name</button>
+      <button class="btn" id="btn-help">❓ How to Play</button>
+      <button class="btn" id="btn-share">📤 Share this game</button>
+      <button class="btn ghost" id="btn-sound-menu">🔊 Sound: ON</button>
+    </div>
+    <p class="owner">Created by <b>Shady Shalaby</b></p>
+    <p class="copy">© 2026 Shady Shalaby – All Rights Reserved.</p>
+  </section>
+
+  <!-- 3. CHARACTER SELECTION -->
+  <section id="screen-select" class="screen">
+    <div class="panel wide">
+      <h2>Choose Your Ninja Scientist</h2>
+      <div class="name-row"><label for="player-name">✏️ Type your name here</label><input id="player-name" maxlength="18" placeholder="Write your name…" autocomplete="off" autocapitalize="words" spellcheck="false"></div>
+      <p id="name-hint" class="name-hint">Your name appears on your score and certificate.</p>
+      <div id="char-grid"></div>
+      <div id="char-detail"></div>
+      <div class="row end">
+        <button class="btn ghost" id="btn-select-back">← Back</button>
+        <button class="btn big gold" id="btn-select-go">Start the Adventure ▶</button>
+      </div>
+      <p class="copy">© 2026 Shady Shalaby – All Rights Reserved.</p>
+    </div>
+  </section>
+
+  <!-- 4. INSTRUCTIONS -->
+  <section id="screen-help" class="screen">
+    <div class="panel">
+      <h2>How to Play</h2>
+      <div class="help-grid">
+        <div><kbd>←</kbd> <kbd>→</kbd> <span>Run left / right</span></div>
+        <div><kbd>Space</kbd> <span>Jump (press again in the air for a double jump)</span></div>
+        <div><kbd>R</kbd> <span>Restart from the latest checkpoint</span></div>
+        <div><kbd>Esc</kbd> <span>Pause the game</span></div>
+      </div>
+      <ul class="help-list">
+        <li>Explore each planet by jumping between the platforms. Find hidden stars and secret reward caves!</li>
+        <li>Collect ⭐ stars (+5), 💎 crystals (+10), 🪙 coins (+5), ❤️ hearts (restore energy) and mystery boxes (random bonus).</li>
+        <li>Avoid asteroids, electric orbs, crystal spikes, energy barriers and robots. Jump on a robot to stop it!</li>
+        <li>At the end of every world <b>Professor Shady, the Science Wizard</b> challenges you with <b>5 chemistry questions</b>. Each correct answer weakens him by 20%.</li>
+        <li>Correct answers give <b>+10</b> points. A wrong answer costs 1 energy but you always get to learn the right answer.</li>
+        <li>Finish all <b>6 worlds</b> to restore the Chemistry Galaxy. Your progress is saved automatically.</li>
+      </ul>
+      <div class="row end"><button class="btn gold" id="btn-help-back">Got it!</button></div>
+      <p class="copy">© 2026 Shady Shalaby – All Rights Reserved.</p>
+    </div>
+  </section>
+
+  <!-- 5. HUD -->
+  <div id="hud" class="hidden">
+    <div id="map"></div>
+    <div id="stats">
+      <div class="chip player"><img id="hud-head" alt=""><div><b id="hud-name">Player</b><small id="hud-char">Ninja</small></div></div>
+      <div class="chip"><small>WORLD</small><b id="hud-world">1/6 · Atom Galaxy</b></div>
+      <div class="chip"><small>QUESTIONS</small><b id="hud-q">0/30</b></div>
+      <div class="chip hot"><small>SCORE</small><b id="hud-score">0</b></div>
+      <div class="chip"><small>ENERGY</small><b id="hud-energy"></b></div>
+      <div class="chip"><small>STARS</small><b id="hud-stars">⭐ 0</b></div>
+      <div class="chip"><small>TIME</small><b id="hud-time">00:00</b></div>
+    </div>
+    <div id="bossbar" class="hidden"><span>🧙 PROFESSOR SHADY</span><div class="bar"><div id="bossfill"></div></div><b id="bosspct">100%</b></div>
+    <button id="btn-pause" class="round" title="Pause (Esc)">❚❚</button>
+    <button id="btn-sound-hud" class="round" title="Sound on/off">🔊</button>
+    <div id="hud-foot">Chemistry Galaxy Quest · Created by Shady Shalaby · © 2026 Shady Shalaby – All Rights Reserved.</div>
+    <div id="touch">
+      <div class="tleft"><button id="t-left">◀</button><button id="t-right">▶</button></div>
+      <div class="tright"><button id="t-jump">JUMP</button></div>
+    </div>
+    <div id="banner"></div>
+    <div id="toast"></div>
+  </div>
+
+  <!-- 7. CHEMISTRY CHECKPOINT / 8. BOSS BATTLE -->
+  <div id="quiz" class="hidden">
+    <div class="holo">
+      <div class="holo-head">
+        <span class="badge" id="q-world">World 1</span><span class="badge alt" id="q-num">Question 1/5</span><span class="badge type" id="q-type">Multiple choice</span>
+        <div class="timer"><div class="ring"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17"/><circle id="timer-arc" cx="20" cy="20" r="17"/></svg><b id="timer-num">45</b></div></div>
+      </div>
+      <div class="pips" id="q-pips"></div>
+      <h3 id="q-text">Question</h3>
+      <div id="q-options"></div>
+      <div id="q-feedback" class="hidden"></div>
+      <div class="holo-foot"><div class="bar thin"><div id="q-bossfill"></div></div><span>Boss health</span><em>© 2026 Shady Shalaby – All Rights Reserved.</em></div>
+    </div>
+  </div>
+
+  <!-- 9. PAUSE -->
+  <div id="pause" class="overlay hidden">
+    <div class="panel narrow">
+      <h2>⏸ Paused</h2>
+      <div class="vol"><label>Music <input type="range" id="vol-music" min="0" max="1" step="0.05"></label><label>Effects <input type="range" id="vol-sfx" min="0" max="1" step="0.05"></label></div>
+      <button class="btn gold" id="btn-resume">▶ Resume</button>
+      <button class="btn" id="btn-restart-cp">↺ Restart from checkpoint (R)</button>
+      <button class="btn" id="btn-style">🎨 Characters: Realistic art</button>
+      <button class="btn" id="btn-sound-pause">🔊 Sound: ON</button>
+      <button class="btn ghost" id="btn-quit">⌂ Main menu</button>
+      <p class="copy">Chemistry Galaxy Quest · Created by Shady Shalaby<br>© 2026 Shady Shalaby – All Rights Reserved.</p>
+    </div>
+  </div>
+
+  <!-- change name dialog -->
+  <div id="namebox" class="overlay hidden"><div class="panel narrow">
+    <h2>✏️ Your name</h2>
+    <div class="name-row"><input id="rename-input" maxlength="18" placeholder="Write your name…" autocomplete="off" autocapitalize="words" spellcheck="false"></div>
+    <button class="btn big gold" id="rename-save">✓ Save name</button>
+    <button class="btn ghost" id="rename-cancel">Cancel</button>
+  </div></div>
+  <!-- share dialog -->
+  <div id="share" class="overlay hidden"><div class="panel narrow">
+    <h2>📤 Share Chemistry Galaxy Quest</h2>
+    <p id="share-msg" class="muted"></p>
+    <div class="menu-buttons">
+      <a class="btn big gold" id="share-wa" target="_blank" rel="noopener">💬 WhatsApp</a>
+      <a class="btn big" id="share-fb" target="_blank" rel="noopener">👍 Facebook</a>
+      <button class="btn big" id="share-copy">🔗 Copy link</button>
+      <button class="btn ghost" id="share-close">Close</button>
+    </div>
+    <p class="copy">© 2026 Shady Shalaby – All Rights Reserved.</p>
+  </div></div>
+  <!-- generic modal (world complete, confirmations) -->
+  <div id="modal" class="overlay hidden"><div class="panel narrow" id="modal-body"></div></div>
+
+  <!-- 10. FINAL RESULTS -->
+  <section id="screen-results" class="screen scroll">
+    <div class="panel wide results">
+      <div class="confetti" id="confetti"></div>
+      <h1 class="glow">CONGRATULATIONS, CHEMISTRY NINJA!</h1>
+      <h2 class="gold-t">YOU SAVED THE CHEMISTRY GALAXY!</h2>
+      <div class="result-hero"><img id="res-head" alt=""><div id="res-perf"></div></div>
+      <div id="res-grid"></div>
+      <h3>Time spent on every question</h3>
+      <div class="table-wrap"><table id="res-table"></table></div>
+      <div class="row center wrap">
+        <button class="btn gold" id="btn-again">↻ Play Again</button>
+        <button class="btn" id="btn-review">📖 Review Answers</button>
+        <button class="btn" id="btn-download">⬇ Download Results</button>
+        <button class="btn" id="btn-share-results">📤 Share</button>
+        <button class="btn ghost" id="btn-results-menu">⌂ Main Menu</button>
+      </div>
+      <p class="owner">Created by <b>Shady Shalaby</b></p>
+      <p class="copy">© 2026 Shady Shalaby – All Rights Reserved.</p>
+    </div>
+  </section>
+
+  <!-- 11. ANSWER REVIEW -->
+  <section id="screen-review" class="screen scroll">
+    <div class="panel wide">
+      <h2>Answer Review</h2>
+      <div id="review-list"></div>
+      <div class="row center"><button class="btn gold" id="btn-review-back">← Back to results</button></div>
+      <p class="copy">© 2026 Shady Shalaby – All Rights Reserved.</p>
+    </div>
+  </section>
+
+  <div id="webgl-error" class="overlay hidden"><div class="panel narrow"><h2>3D graphics unavailable</h2><p id="webgl-error-text"></p></div></div>
+</div>
+
+<script src="assets.js"></script>
+<script src="assets_boss.js"></script>
+<script src="assets_aliens.js"></script>
+<script src="share.js"></script>
+<script src="questions.js"></script>
+<script src="levels.js"></script>
+<script src="models.js"></script>
+<script src="audio.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
