@@ -165,3 +165,15 @@ a.btn { text-decoration: none; text-align: center; display: block; box-sizing: b
 .name-hint.err { color: #ff8a8a; opacity: 1; font-weight: 700; }
 .welcome { text-align: center; font-family: var(--disp); color: #ffe27a; margin: 4px 0 10px; min-height: 1em; }
 .shake { animation: shk .4s; } @keyframes shk { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+
+/* Professor Shady congratulates the player beside the final score */
+.result-hero { gap: 26px; }
+.result-hero img#res-head { height: clamp(170px, 30vh, 260px); animation: shadyHappy 1.6s ease-in-out infinite; }
+@keyframes shadyHappy { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-9px) rotate(1.5deg); } }
+.speech { position: relative; max-width: 440px; padding: 16px 22px; text-align: center; background: rgba(255, 255, 255, .09); border: 2px solid #ffe27a; border-radius: 22px; box-shadow: 0 0 26px rgba(255, 207, 63, .35); }
+.speech::before { content: ''; position: absolute; left: -14px; top: 50%; margin-top: -12px; border: 12px solid transparent; border-right-color: #ffe27a; border-left: 0; }
+#res-msg { font: 800 clamp(15px, 2.3vw, 22px) var(--disp); color: #fff; margin-bottom: 4px; }
+#res-big { font: 900 clamp(34px, 6vw, 58px) var(--disp); color: var(--gold); text-shadow: 0 0 22px rgba(255, 207, 63, .85); line-height: 1.1; }
+.speech .by { display: block; margin-top: 6px; opacity: .7; }
+@media (max-width: 700px) { .speech::before { display: none; } }
+.speech #res-perf { font-size: clamp(16px, 2.4vw, 24px); }

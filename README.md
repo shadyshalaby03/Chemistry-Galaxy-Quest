@@ -62,10 +62,10 @@ The first number is the world (1–6). Write the **correct answer first** in M a
 | models.js | The built-in 3D-model ninjas (optional style) and a 3D fallback wizard, built from Three.js geometry |
 | audio.js | Music and all sound effects, generated with the Web Audio API (no audio files needed) |
 | questions.js | The editable pool of 180 questions |
-| assets/ | Your artwork cut into backgrounds, character poses and game objects (transparent PNG / JPG) |
-| assets.js | The same artwork embedded as data, so the game also works when opened straight from disk |
-| assets/boss, assets_boss.js | Professor Shady artwork (three outfits + portrait) |
-| build_assets.py / build_boss.py / test_levels.js | Tools: rebuild assets.js from your original images; check every jump is physically possible |
+| art.js | All your artwork (backgrounds, characters, objects, Professor Shady, aliens) embedded in one file, so the game also works when opened straight from disk |
+| share.js | The "Share my score" buttons (WhatsApp / Facebook / copy) on the results page |
+| og-image.jpg | Preview picture shown when the link is posted on WhatsApp / Facebook |
+| HOSTING.md | How to put the game online for free |
 
 ## Professor Shady (boss) and the characters
 - **Boss art:** Professor Shady is drawn from your supplied wizard artwork, floating in a different 3D arena each world. The purple outfit appears in worlds 1–2 (Atom Galaxy), the blue-and-gold outfit in worlds 3–4 (Chemical Nebula) and the lava-armour outfit in worlds 5–6 (Reaction Rift). His portrait appears on the boss health bar and in the boss introduction. To change the art, replace the picture and run `python3 build_boss.py <path-to-image>` (it rewrites `assets/boss/` and `assets_boss.js`).
@@ -88,11 +88,11 @@ Each world is harder than the one before: longer routes, more hazards, faster ha
 | 5 Reaction Rift | all of the above, denser, more meteors and vanishing platforms |
 | 6 Cosmic Lab Finale | everything at once, 3-orb spinners, fastest timings, longest level |
 
-Every jump on the main route is still checked by `node test_levels.js`, so the harder paths stay beatable.
+Every jump on the main route was checked by an automatic test, so the harder paths stay beatable.
 Stomp slimes and robots from above; meteors show a warning ring first; vanishing platforms flicker before they disappear.
 
 ## Alien invasion
-Uses the supplied alien sheet (`build_aliens.py` cuts it into `assets/aliens/*` and `assets_aliens.js`).
+Uses the supplied alien sheet (embedded in `art.js`).
 - **Green Space Patrol** – walks its platform, turns at the edges, pauses and looks around; some creep towards you when you come close. Jump on its head to zap it.
 - **Laser Guardian** (blue-purple) – patrols, spots you (red "!"), turns, charges a colour-cycling energy circle with a flashing laser line, then fires one slow glowing shot you can jump over, sidestep, or hide from behind a higher platform. Limited to a few attacks at once; always a pause between shots.
 - **Flying Robot** – hovers along a fixed route; touch hurts, stomp it to zap it.

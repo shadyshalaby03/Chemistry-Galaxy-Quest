@@ -1,36 +1,34 @@
-/* Chemistry Galaxy Quest - share buttons (WhatsApp, Facebook, copy link, phone share sheet)
+/* Chemistry Galaxy Quest - share your score on WhatsApp / Facebook (results page only)
    (c) 2026 Shady Shalaby - All Rights Reserved. */
 (function () {
   'use strict';
   const $ = s => document.querySelector(s);
   const url = () => location.protocol.startsWith('http') ? location.origin + location.pathname : '';
-  function text(fromResults) {
-    let s = '';
-    if (fromResults) { try { const st = window.CGQ_debug && CGQ_debug.state; if (st) s = 'I just finished Chemistry Galaxy Quest! Can you beat my score? '; } catch (e) { } }
-    return s || 'Play Chemistry Galaxy Quest - a free 3D space adventure that teaches chemistry! ';
+  function message() {
+    const s = window.CGQ_score;
+    if (!s) return 'Play Chemistry Galaxy Quest - a free 3D space adventure that teaches chemistry! ';
+    return '\uD83D\uDE80 I scored ' + s.points + ' points and got ' + s.correct + '/30 chemistry questions right (' + s.acc + '%) in Chemistry Galaxy Quest! Can you beat me? ';
   }
-  function open(fromResults) {
-    const link = url(), msg = text(fromResults);
-    if (!link) { $('#share-msg').textContent = 'Sharing works once the game is hosted online (the link will appear here).'; }
-    else $('#share-msg').textContent = 'Send your friends and family the link:';
-    const full = encodeURIComponent(msg + link);
-    $('#share-wa').href = 'https://wa.me/?text=' + full;
-    $('#share-fb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(link);
+  function openDialog() {
+    const link = url(), msg = message(), s = window.CGQ_score;
+    $('#share-score').textContent = s ? s.name + ' \u00B7 ' + s.points + ' pts \u00B7 ' + s.correct + '/30 correct' : '';
+    $('#share-msg').textContent = link ? 'Post your score for friends and family:' : 'Sharing works once the game is hosted online (then the link is included automatically).';
+    $('#share-wa').href = 'https://wa.me/?text=' + encodeURIComponent(msg + link);
+    $('#share-fb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(link) + '&quote=' + encodeURIComponent(msg.trim());
     $('#share').classList.remove('hidden');
   }
-  async function start(fromResults) {
+  async function start() {
     const link = url();
-    if (link && navigator.share) { try { await navigator.share({ title: 'Chemistry Galaxy Quest', text: text(fromResults), url: link }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
-    open(fromResults);
+    if (link && navigator.share) { try { await navigator.share({ title: 'Chemistry Galaxy Quest', text: message(), url: link }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+    openDialog();
   }
   document.addEventListener('DOMContentLoaded', () => {
-    const b1 = $('#btn-share'), b2 = $('#btn-share-results');
-    if (b1) b1.addEventListener('click', () => start(false)); if (b2) b2.addEventListener('click', () => start(true));
+    $('#btn-share-results').addEventListener('click', start);
     $('#share-close').addEventListener('click', () => $('#share').classList.add('hidden'));
     $('#share-copy').addEventListener('click', async () => {
-      const link = url(); if (!link) return;
-      try { await navigator.clipboard.writeText(link); } catch (e) { const t = document.createElement('input'); t.value = link; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
-      $('#share-copy').textContent = '✓ Link copied!'; setTimeout(() => $('#share-copy').textContent = '🔗 Copy link', 2000);
+      const t = message() + url();
+      try { await navigator.clipboard.writeText(t); } catch (e) { const i = document.createElement('textarea'); i.value = t; document.body.appendChild(i); i.select(); document.execCommand('copy'); i.remove(); }
+      $('#share-copy').textContent = '\u2713 Copied!'; setTimeout(() => $('#share-copy').textContent = '\uD83D\uDD17 Copy score + link', 2000);
     });
   });
 })();

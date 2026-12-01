@@ -18,7 +18,7 @@ It needs internet when played (it loads Three.js and fonts from a CDN).
 Workers & Pages → Create → Pages → Upload assets → drag the folder.
 
 ## Sharing on WhatsApp / Facebook
-- Send the link. The in-game **Share** button (menu and results screen) opens the phone share sheet, or WhatsApp / Facebook / Copy-link buttons on a computer.
+- Send the link. At the end of the game the results page has a **Share my score** button: it opens the phone share sheet, or WhatsApp / Facebook / Copy buttons on a computer, with the player's score in the message.
 - For the nice preview picture (title + image), open `index.html` and change `content="og-image.jpg"` in the `og:image` line to the full address, e.g.
   `content="https://chemistry-galaxy-quest.netlify.app/og-image.jpg"`, then upload again.
   Facebook caches previews: after changes, refresh it at https://developers.facebook.com/tools/debug/

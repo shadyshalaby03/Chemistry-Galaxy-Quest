@@ -43,7 +43,6 @@
       <button class="btn big" id="btn-new">★ New Adventure</button>
       <button class="btn" id="btn-rename">✏️ Change my name</button>
       <button class="btn" id="btn-help">❓ How to Play</button>
-      <button class="btn" id="btn-share">📤 Share this game</button>
       <button class="btn ghost" id="btn-sound-menu">🔊 Sound: ON</button>
     </div>
     <p class="owner">Created by <b>Shady Shalaby</b></p>
@@ -151,12 +150,13 @@
   </div></div>
   <!-- share dialog -->
   <div id="share" class="overlay hidden"><div class="panel narrow">
-    <h2>📤 Share Chemistry Galaxy Quest</h2>
+    <h2>📤 Share your score</h2>
+    <p id="share-score" class="welcome"></p>
     <p id="share-msg" class="muted"></p>
     <div class="menu-buttons">
       <a class="btn big gold" id="share-wa" target="_blank" rel="noopener">💬 WhatsApp</a>
       <a class="btn big" id="share-fb" target="_blank" rel="noopener">👍 Facebook</a>
-      <button class="btn big" id="share-copy">🔗 Copy link</button>
+      <button class="btn big" id="share-copy">🔗 Copy score + link</button>
       <button class="btn ghost" id="share-close">Close</button>
     </div>
     <p class="copy">© 2026 Shady Shalaby – All Rights Reserved.</p>
@@ -168,9 +168,9 @@
   <section id="screen-results" class="screen scroll">
     <div class="panel wide results">
       <div class="confetti" id="confetti"></div>
-      <h1 class="glow">CONGRATULATIONS, CHEMISTRY NINJA!</h1>
+      <h1 class="glow">CONGRATULATIONS, FUTURE SCIENTIST!</h1>
       <h2 class="gold-t">YOU SAVED THE CHEMISTRY GALAXY!</h2>
-      <div class="result-hero"><img id="res-head" alt=""><div id="res-perf"></div></div>
+      <div class="result-hero"><img id="res-head" alt="Professor Shady is happy"><div class="speech"><div id="res-msg"></div><div id="res-big"></div><div id="res-perf"></div><small class="by">— Professor Shady</small></div></div>
       <div id="res-grid"></div>
       <h3>Time spent on every question</h3>
       <div class="table-wrap"><table id="res-table"></table></div>
@@ -178,7 +178,7 @@
         <button class="btn gold" id="btn-again">↻ Play Again</button>
         <button class="btn" id="btn-review">📖 Review Answers</button>
         <button class="btn" id="btn-download">⬇ Download Results</button>
-        <button class="btn" id="btn-share-results">📤 Share</button>
+        <button class="btn" id="btn-share-results">📤 Share my score</button>
         <button class="btn ghost" id="btn-results-menu">⌂ Main Menu</button>
       </div>
       <p class="owner">Created by <b>Shady Shalaby</b></p>
@@ -199,9 +199,7 @@
   <div id="webgl-error" class="overlay hidden"><div class="panel narrow"><h2>3D graphics unavailable</h2><p id="webgl-error-text"></p></div></div>
 </div>
 
-<script src="assets.js"></script>
-<script src="assets_boss.js"></script>
-<script src="assets_aliens.js"></script>
+<script src="art.js"></script>
 <script src="share.js"></script>
 <script src="questions.js"></script>
 <script src="levels.js"></script>

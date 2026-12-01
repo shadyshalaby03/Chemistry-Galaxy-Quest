@@ -943,7 +943,8 @@
   function showResults() {
     closeModal(); $('#pause').classList.add('hidden'); AUD.stopMusic(); showScreen('results'); mode = 'results';
     const st = stats(), acc = Math.round(st.correct / 30 * 100), N = MODELS.NINJAS[S.charKey], done = S.completed.filter(Boolean).length;
-    $('#res-head').src = (ASSETS.char[S.charKey] && (ASSETS.char[S.charKey].victory || ASSETS.char[S.charKey].face_smile || ASSETS.char[S.charKey].idle)) || ''; $('#res-perf').textContent = perfMsg(acc);
+    window.CGQ_score = { name: S.name, points: st.points, correct: st.correct, acc: acc, worlds: done };
+    $('#res-head').src = (ASSETS.boss && (ASSETS.boss.purple || ASSETS.boss.gold)) || ''; $('#res-msg').textContent = '🎉 Congratulations, future scientist ' + S.name + '!'; $('#res-big').textContent = st.points + ' pts'; $('#res-perf').textContent = perfMsg(acc);
     const cards = [['PLAYER', S.name + ' · ' + N.name], ['TOTAL SCORE', st.points], ['CORRECT ANSWERS', st.correct + ' / 30'], ['INCORRECT ANSWERS', st.incorrect + ' / 30'], ['ACCURACY', acc + '%'], ['BONUS POINTS', S.bonus], ['TOTAL TIME', fmtTime(S.totalTime)], ['WORLDS COMPLETED', done + '/6']];
     $('#res-grid').innerHTML = cards.map(c => '<div class="rcard"><small>' + c[0] + '</small><b>' + esc(c[1]) + '</b></div>').join('');
     let rows = '<tr><th>Question</th><th>World</th><th>Result</th><th>Time</th></tr>';
